@@ -1,12 +1,12 @@
-# cv-analyzer — Guide de Conception, Déploiement et Fonctionnement
+# azure-openai-cv-analyzer — Guide de Conception, Déploiement et Fonctionnement
 
-**cv-analyzer** est une application web full-stack développée avec **Java 17**, **Spring Boot** et **Azure OpenAI (`gpt-4o`)**. Elle permet de déposer un curriculum vitae (`.pdf`, `.docx`, `.txt`), d'en extraire automatiquement le contenu textuel et de générer une synthèse claire et structurée en **5 points clés** grâce à l'intelligence artificielle générative.
+**azure-openai-cv-analyzer** est une application web full-stack développée avec **Java 17**, **Spring Boot** et **Azure OpenAI (`gpt-4o`)**. Elle permet de déposer un curriculum vitae (`.pdf`, `.docx`, `.txt`), d'en extraire automatiquement le contenu textuel et de générer une synthèse claire et structurée en **5 points clés** grâce à l'intelligence artificielle générative.
 
 
 
 ## 1. Présentation et objectifs
 
-L'analyse manuelle de CV demande du temps et se heurte à la diversité des formats de documents. **CV Studio** automatise cette étape en centralisant :
+L'analyse manuelle de CV demande du temps et se heurte à la diversité des formats de documents. **azure-openai-cv-analyzer** automatise cette étape en centralisant :
 
 * **La lecture multi-format** des documents (`.pdf`, `.docx`, `.txt`) côté serveur.
 * **La compréhension sémantique par LLM** via **Azure OpenAI (`gpt-4o`)** pour extraire l'essentiel d'un profil.
