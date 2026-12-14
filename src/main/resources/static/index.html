@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Studio · Analyseur de CV</title>
+  <style>
+    :root {
+      --espresso-void: #120b08;
+      --espresso-deep: #1b110d;
+      --espresso-card: #261812;
+      --espresso-elevated: #34221a;
+      --cream-bg: #e9e3da;
+      --cream-surface: #f4efe8;
+      --cream-elevated: #fbf8f4;
+      --caramel: #c49263;
+      --caramel-soft: rgba(196, 146, 99, 0.16);
+      --ink-dark: #18120f;
+      --ink-dark-muted: #6b5d53;
+      --ink-light: #f6f1eb;
+      --ink-light-muted: #b6a69a;
+      --line-dark: rgba(255, 255, 255, 0.09);
+      --line-light: rgba(24, 18, 15, 0.08);
+      --shadow-studio: 0 24px 60px rgba(18, 11, 8, 0.22);
+      --shadow-card: 0 14px 32px rgba(18, 11, 8, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink-dark);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(196, 146, 99, 0.28), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(38, 24, 18, 0.26), transparent 48%),
+        linear-gradient(180deg, #dfd7cb 0%, var(--cream-bg) 55%, #e5ded3 100%);
+      line-height: 1.5;
+    }
+
+    .studio-frame {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 76px;
+    }
+
+    /* Barre supérieure inspirée des boutons flottants de l'image */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line-light);
+      background: var(--cream-elevated);
+      color: var(--ink-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      background: #ffffff;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--espresso-deep);
+      color: var(--ink-light);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand-badge span {
+      color: var(--caramel);
+    }
+
+    .format-badge {
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: var(--cream-elevated);
+      color: var(--ink-dark-muted);
+      border: 1px solid var(--line-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* Grille inspirée des deux panneaux de l'image */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Panneau gauche : carte éditoriale + bloc crème flottant en bas */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 28px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(196, 146, 99, 0.24), transparent 46%),
+        linear-gradient(165deg, var(--espresso-card) 0%, var(--espresso-void) 100%);
+      color: var(--ink-light);
+      border: 1px solid var(--line-dark);
+      box-shadow: var(--shadow-studio);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--caramel);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-light-muted);
+      max-width: 36ch;
+    }
+
+    /* Carte crème façon carte flottante du bas dans l'image */
+    .floating-cream-card {
+      border-radius: 28px;
+      padding: 24px;
+      background: var(--cream-surface);
+      border: 1px solid var(--line-light);
+      box-shadow: var(--shadow-studio);
+    }
+
+    .drop-box {
+      border-radius: 20px;
+      padding: 18px;
+      background: var(--cream-elevated);
+      border: 1px dashed rgba(24, 18, 15, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .drop-box.dragover {
+      border-color: var(--espresso-deep);
+      background: #fffdfb;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .file-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--cream-bg);
+      color: var(--ink-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line-light);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .file-trigger:hover {
+      background: #dfd7cb;
+      transform: translateY(-1px);
+    }
+
+    .file-meta {
+      font-size: 0.86rem;
+      color: var(--ink-dark-muted);
+      word-break: break-word;
+    }
+
+    .file-meta.selected {
+      color: var(--ink-dark);
+      font-weight: 700;
+    }
+
+    .btn-primary-dark {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 999px;
+      background: #0f0b09;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(15, 11, 9, 0.24);
+      transition: transform 0.15s ease, background-color 0.16s ease;
+    }
+
+    .btn-primary-dark:hover:not(:disabled) {
+      background: #281b15;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-dark:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-dark-muted);
+      min-height: 20px;
+    }
+
+    .status-msg.error {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #f9e4e1;
+      color: #932419;
+    }
+
+    .status-msg.ok {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: #e4f1e8;
+      color: #1f4f32;
+    }
+
+    /* Panneau droit : studio sombre inspiré de "Add inspo" avec badges rectangulaires arrondis */
+    .studio-dark-panel {
+      border-radius: 32px;
+      padding: 26px;
+      background: linear-gradient(170deg, #1d120e 0%, var(--espresso-void) 100%);
+      color: var(--ink-light);
+      border: 1px solid var(--line-dark);
+      box-shadow: var(--shadow-studio);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .panel-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+    }
+
+    .pill-mini {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--espresso-elevated);
+      color: var(--caramel);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--line-dark);
+      white-space: nowrap;
+    }
+
+    /* Badges rectangulaires arrondis inspirés des tags "autumn × / Almond shape × / nude ×" */
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--espresso-card);
+      color: var(--ink-light);
+      border: 1px solid var(--line-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .tag-pill .num {
+      color: var(--caramel);
+      font-weight: 800;
+    }
+
+    .preview-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .mini-tile {
+      border-radius: 20px;
+      padding: 16px;
+      background: var(--espresso-card);
+      border: 1px solid var(--line-dark);
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-tile.cream-accent {
+      background: var(--cream-surface);
+      color: var(--ink-dark);
+      border-color: var(--line-light);
+    }
+
+    .mini-tile-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.72;
+    }
+
+    .mini-tile-value {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 8px;
+    }
+
+    /* Zone de résultat structuré */
+    .result-panel {
+      margin-top: 24px;
+      border-radius: 30px;
+      padding: 28px;
+      background: var(--cream-surface);
+      color: var(--ink-dark);
+      border: 1px solid var(--line-light);
+      box-shadow: var(--shadow-studio);
+      display: none;
+    }
+
+    .result-panel.visible {
+      display: block;
+    }
+
+    .result-heading {
+      margin: 0 0 16px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .rendered-output h3 {
+      margin: 20px 0 8px;
+      font-size: 1.08rem;
+      color: var(--espresso-card);
+    }
+
+    .rendered-output h4 {
+      margin: 14px 0 6px;
+      font-size: 0.98rem;
+      color: var(--espresso-elevated);
+    }
+
+    .rendered-output p {
+      margin: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    .rendered-output ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+
+    .rendered-output li {
+      margin-bottom: 5px;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 840px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-frame">
+    <header class="top-nav">
+      <button type="button" class="icon-btn" id="resetBtn" title="Réinitialiser">↺</button>
+      <div class="brand-cluster">
+        <div class="brand-badge">CV <span>STUDIO</span></div>
+        <div class="format-badge">.TXT · .PDF · .DOCX</div>
+      </div>
+      <div class="icon-btn" title="Extraction structurée">✦</div>
+    </header>
+
+    <main class="studio-grid">
+      <div class="left-column">
+        <section class="hero-card">
+          <div class="eyebrow">Atelier d'analyse</div>
+          <h1 class="hero-title">Analyseur de CV</h1>
+          <p class="hero-desc">
+            Déposez un CV pour extraire automatiquement une synthèse nette et structurée du profil.
+          </p>
+        </section>
+
+        <section class="floating-cream-card">
+          <form id="cvForm">
+            <div id="dropZone" class="drop-box">
+              <label for="cvFile" class="file-trigger">+ Choisir un fichier</label>
+              <input type="file" id="cvFile" name="file" accept=".txt,.pdf,.docx" required />
+              <span id="fileName" class="file-meta">Aucun fichier sélectionné</span>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-primary-dark">Analyser le fichier</button>
+            <div id="statusText" class="status-msg"></div>
+          </form>
+        </section>
+      </div>
+
+      <aside class="studio-dark-panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Synthèse en 5 points</h2>
+            <p class="panel-sub">Repères clés extraits automatiquement à chaque analyse</p>
+          </div>
+          <span class="pill-mini">GPT-4o</span>
+        </div>
+
+        <div class="tag-grid">
+          <span class="tag-pill"><span class="num">01</span> Coordonnées</span>
+          <span class="tag-pill"><span class="num">02</span> Compétences</span>
+          <span class="tag-pill"><span class="num">03</span> Formation</span>
+          <span class="tag-pill"><span class="num">04</span> Expériences</span>
+          <span class="tag-pill"><span class="num">05</span> Résumé 2 lignes</span>
+        </div>
+
+        <div class="preview-tiles">
+          <div class="mini-tile cream-accent">
+            <span class="mini-tile-label">Formats</span>
+            <div class="mini-tile-value">PDF · DOCX · TXT</div>
+          </div>
+          <div class="mini-tile">
+            <span class="mini-tile-label">Sortie</span>
+            <div class="mini-tile-value">5 sections structurées</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section id="resultSection" class="result-panel">
+      <h2 class="result-heading">Informations extraites</h2>
+      <div id="resultContent" class="rendered-output"></div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("cvForm");
+    const fileInput = document.getElementById("cvFile");
+    const fileNameEl = document.getElementById("fileName");
+    const dropZone = document.getElementById("dropZone");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const statusText = document.getElementById("statusText");
+    const resultSection = document.getElementById("resultSection");
+    const resultContent = document.getElementById("resultContent");
+
+    function updateFileLabel() {
+      if (fileInput.files && fileInput.files.length > 0) {
+        fileNameEl.textContent = fileInput.files[0].name;
+        fileNameEl.classList.add("selected");
+      } else {
+        fileNameEl.textContent = "Aucun fichier sélectionné";
+        fileNameEl.classList.remove("selected");
+      }
+    }
+
+    fileInput.addEventListener("change", updateFileLabel);
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      dropZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropZone.classList.remove("dragover");
+      });
+    });
+
+    dropZone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        updateFileLabel();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      form.reset();
+      updateFileLabel();
+      statusText.textContent = "";
+      statusText.className = "status-msg";
+      resultContent.innerHTML = "";
+      resultSection.classList.remove("visible");
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatInline(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.split(/\r?\n/);
+      let html = "";
+      let inList = false;
+
+      const closeList = () => {
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+      };
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          closeList();
+          continue;
+        }
+        if (line.startsWith("#### ")) {
+          closeList();
+          html += `<h4>${formatInline(line.slice(5))}</h4>`;
+        } else if (line.startsWith("### ")) {
+          closeList();
+          html += `<h3>${formatInline(line.slice(4))}</h3>`;
+        } else if (line.startsWith("- ") || line.startsWith("* ")) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${formatInline(line.slice(2))}</li>`;
+        } else {
+          closeList();
+          html += `<p>${formatInline(line)}</p>`;
+        }
+      }
+      closeList();
+      return html;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!fileInput.files || fileInput.files.length === 0) {
+        statusText.textContent = "Sélectionnez un fichier CV avant de lancer l'analyse.";
+        statusText.className = "status-msg error";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      submitBtn.disabled = true;
+      statusText.textContent = "Extraction en cours...";
+      statusText.className = "status-msg";
+
+      try {
+        const res = await fetch("/api/cv/analyser-fichier", {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.erreur || "Erreur lors de l'analyse du CV.");
+        }
+
+        const output = data.resultat || JSON.stringify(data, null, 2);
+        resultContent.innerHTML = renderMarkdown(output);
+        resultSection.classList.add("visible");
+        statusText.textContent = "Extraction terminée.";
+        statusText.className = "status-msg ok";
+      } catch (err) {
+        statusText.textContent = err.message;
+        statusText.className = "status-msg error";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
